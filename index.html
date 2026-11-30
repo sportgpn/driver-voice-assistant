@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#005EB8">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Помощник водителя">
+  <title>Голосовой помощник водителя</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+
+    <header class="app-header">
+      <h1 class="app-title">Помощник водителя</h1>
+      <div id="trip-status" class="trip-status trip-status--idle" role="status" aria-live="polite">
+        Ожидание поездки
+      </div>
+    </header>
+
+    <section class="controls" aria-label="Управление объявлениями">
+
+      <button id="btn-start" class="btn btn--primary" type="button">
+        Начать поездку
+      </button>
+
+      <button id="btn-soon" class="btn btn--primary" type="button" disabled>
+        Скоро прибудем
+      </button>
+
+      <button id="btn-end" class="btn btn--primary" type="button" disabled>
+        Завершить поездку
+      </button>
+
+    </section>
+
+    <section class="test-block" aria-label="Проверка звука">
+      <button id="btn-test" class="btn btn--secondary" type="button">
+        Проверить звук
+      </button>
+      <div class="test-actions" id="test-actions" hidden>
+        <button id="btn-test-stop" class="btn btn--ghost" type="button">
+          Остановить
+        </button>
+        <button id="btn-test-repeat" class="btn btn--ghost" type="button">
+          Повторить
+        </button>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <div id="playback-status" class="playback-status" role="status" aria-live="polite">
+        Готов к работе
+      </div>
+    </footer>
+
+  </main>
+
+  <script src="audio-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
