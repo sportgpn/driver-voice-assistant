@@ -1,0 +1,241 @@
+/* ============================================================
+   Палитра (легко менять — всё в переменных)
+   Синий  — Pantone 300 C / RAL 5015
+   Белый  — RAL 9016
+   Серый  — Pantone 877 C / RAL 9006
+   ============================================================ */
+:root {
+  --color-primary: #005EB8;        /* основной синий */
+  --color-primary-dark: #004A94;   /* синий для нажатия/активного */
+  --color-primary-light: #E6F0FA;  /* светло-синий фон акцентов */
+  --color-bg: #F7F7F7;             /* белый фон (RAL 9016) */
+  --color-surface: #FFFFFF;        /* поверхность карточек */
+  --color-text: #1A1A1A;           /* основной текст */
+  --color-text-muted: #5A5A5A;     /* вторичный текст */
+  --color-accent: #A5A5A5;         /* серебристый/серый (RAL 9006) */
+  --color-disabled-bg: #D9D9D9;    /* фон неактивных кнопок */
+  --color-disabled-text: #8A8A8A;  /* текст неактивных кнопок */
+  --color-success: #2E7D32;        /* индикатор активной поездки */
+  --color-warning: #B26A00;        /* индикатор воспроизведения */
+
+  --radius: 16px;
+  --gap: 16px;
+  --font-base: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* ============================================================
+   Сброс и база
+   ============================================================ */
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-base);
+  background: var(--color-bg);
+  color: var(--color-text);
+  -webkit-user-select: none;
+  user-select: none;
+  overscroll-behavior: none;
+}
+
+/* ============================================================
+   Каркас приложения — вертикальная колонка на весь экран
+   ============================================================ */
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  padding:
+    max(16px, env(safe-area-inset-top))
+    16px
+    max(16px, env(safe-area-inset-bottom));
+  gap: var(--gap);
+}
+
+/* ============================================================
+   Шапка
+   ============================================================ */
+.app-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding-top: 8px;
+}
+
+.app-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--color-primary);
+}
+
+/* Индикатор состояния поездки */
+.trip-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  background: var(--color-primary-light);
+  color: var(--color-primary-dark);
+}
+
+.trip-status::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+.trip-status--idle::before { background: var(--color-accent); }
+.trip-status--active {
+  background: #E8F5E9;
+  color: var(--color-success);
+}
+.trip-status--active::before { background: var(--color-success); }
+
+/* ============================================================
+   Кнопки действий
+   ============================================================ */
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  flex: 1;
+  justify-content: center;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 88px;
+  padding: 16px 20px;
+  border: none;
+  border-radius: var(--radius);
+  font-family: inherit;
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease, opacity 0.15s ease;
+  touch-action: manipulation;
+}
+
+/* Основная кнопка — синяя */
+.btn--primary {
+  background: var(--color-primary);
+  color: #FFFFFF;
+  box-shadow: 0 2px 6px rgba(0, 94, 184, 0.25);
+}
+
+.btn--primary:active:not(:disabled) {
+  background: var(--color-primary-dark);
+  transform: scale(0.985);
+}
+
+/* Вторичная кнопка — контурная */
+.btn--secondary {
+  min-height: 60px;
+  font-size: 1.05rem;
+  background: var(--color-surface);
+  color: var(--color-primary);
+  border: 2px solid var(--color-primary);
+}
+
+.btn--secondary:active:not(:disabled) {
+  background: var(--color-primary-light);
+}
+
+/* Ghost-кнопки (стоп/повтор) */
+.btn--ghost {
+  min-height: 52px;
+  font-size: 0.95rem;
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-accent);
+}
+
+.btn--ghost:active:not(:disabled) {
+  background: #F0F0F0;
+}
+
+/* Состояние disabled — единое для всех */
+.btn:disabled {
+  background: var(--color-disabled-bg);
+  color: var(--color-disabled-text);
+  border-color: transparent;
+  box-shadow: none;
+  cursor: not-allowed;
+  opacity: 0.75;
+}
+
+/* ============================================================
+   Блок проверки звука
+   ============================================================ */
+.test-block {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 8px;
+  border-top: 1px solid #E0E0E0;
+}
+
+.test-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.test-actions .btn {
+  flex: 1;
+}
+
+/* ============================================================
+   Футер — статус воспроизведения
+   ============================================================ */
+.app-footer {
+  padding-bottom: 4px;
+}
+
+.playback-status {
+  text-align: center;
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+  min-height: 1.2em;
+}
+
+.playback-status--playing {
+  color: var(--color-warning);
+  font-weight: 500;
+}
+
+/* ============================================================
+   Ориентация — вертикальная (портрет)
+   ============================================================ */
+@media (orientation: landscape) and (max-height: 500px) {
+  .app {
+    justify-content: flex-start;
+  }
+  .controls {
+    flex: 0 0 auto;
+  }
+  .btn {
+    min-height: 64px;
+    font-size: 1.1rem;
+  }
+}
